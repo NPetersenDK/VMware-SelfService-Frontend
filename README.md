@@ -7,7 +7,7 @@ Then this is the right place for you! With this SelfService Portal, your users c
 
 It is built on top of 2 main components:
 - A Frontend (this) that users and admins can log in to and manage their VMs and the rules for creating them. It is built on plain HTML and Node. The HTML is using Bootstrap for styling.
-- An API that the frontend calls to get the data and perform the actions. The API is built on top of Azure Functions (don't worry, they can run in a Docker container on-premises) and is availalbe here:
+- An API that the frontend calls to get the data and perform the actions. The API is built on top of Azure Functions (don't worry, they can run in a Docker container on-premises) and is available here: [VMware-SelfService-Backend](https://github.com/NPetersenDK/VMware-SelfService-Backend)
 
 The frontend should be deployed to a Azure Static WebApp in the Standard Pricing tier. This is because the Standard Pricing tier allows you to use a custom domain and have more control over the authentication and authorization.
 
@@ -60,3 +60,7 @@ It is also heavily created using Github Copilot, so there might be some code tha
 
 ## Video showing the SelfService Portal in action
 [![Video showing the SelfService Portal in action](https://img.youtube.com/vi/CJ7mupdZHSo/0.jpg)](https://www.youtube.com/watch?v=CJ7mupdZHSo)
+
+## Related
+
+- **Backend**: [NPetersenDK/VMware-SelfService-Backend](https://github.com/NPetersenDK/VMware-SelfService-Backend)
