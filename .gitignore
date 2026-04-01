@@ -1,0 +1,5 @@
+.env
+api/local.settings.json
+api/node_modules/
+roles.js
+swa-cli.config.json

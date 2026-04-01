@@ -1,0 +1,53 @@
+{
+    "auth": {
+        "rolesSource": "/api/GetRoles",
+        "identityProviders": {
+            "azureActiveDirectory": {
+                "registration": {
+                    "openIdIssuer": "https://login.microsoftonline.com/173b84fb-6f05-48c6-9151-0daf5a268ec0/v2.0",
+                    "clientIdSettingName": "AAD_CLIENT_ID",
+                    "clientSecretSettingName": "AAD_CLIENT_SECRET"
+                }
+            }
+        }
+    },
+    "routes": [
+        {
+            "route": "/login",
+            "rewrite": "/.auth/login/aad"
+        },
+        {
+            "route": "/logout",
+            "redirect": "/.auth/logout"
+        },
+        {
+            "route": "/api/GetRoles",
+            "allowedRoles": ["anonymous"]
+        },
+        {
+            "route": "/api/ping",
+            "allowedRoles": ["anonymous"]
+        },
+        {
+            "route": "/admin/*",
+            "allowedRoles": ["admin"]
+        },
+        {
+            "route": "/api/manage-config",
+            "allowedRoles": ["admin"]
+        },
+        {
+            "route": "/api/*",
+            "allowedRoles": ["authenticated"]
+        }
+    ],
+    "navigationFallback": {
+        "rewrite": "/index.html"
+    },
+    "responseOverrides": {
+        "401": {
+            "redirect": "/login",
+            "statusCode": 302
+        }
+    }
+}

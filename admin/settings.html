@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings - VMware Self-Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-server"></i> VMware Self-Service
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-arrow-left me-1"></i> Self-Service</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/admin/settings.html"><i class="fas fa-cog me-1"></i> Settings</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item" id="userProfile">
+                        <span class="nav-link text-muted"><i class="fas fa-spinner fa-spin"></i></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2 class="mb-4">Admin Settings</h2>
+        <div id="admin-alert"></div>
+
+        <ul class="nav nav-pills mb-4" id="settingsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="templates-tab" data-bs-toggle="pill" data-bs-target="#tab-templates" type="button" role="tab" aria-controls="tab-templates" aria-selected="true">Templates</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="systemnames-tab" data-bs-toggle="pill" data-bs-target="#tab-systemnames" type="button" role="tab" aria-controls="tab-systemnames" aria-selected="false">System Names</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="clusters-tab" data-bs-toggle="pill" data-bs-target="#tab-clusters" type="button" role="tab" aria-controls="tab-clusters" aria-selected="false">Clusters</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="networks-tab" data-bs-toggle="pill" data-bs-target="#tab-networks" type="button" role="tab" aria-controls="tab-networks" aria-selected="false">Networks</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="settingsTabContent">
+            <!-- Templates -->
+            <div class="tab-pane fade show active" id="tab-templates" role="tabpanel" aria-labelledby="templates-tab">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Templates</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="templates-table">
+                                <thead>
+                                    <tr>
+                                        <th>Display Name</th>
+                                        <th>Template Name (vCenter)</th>
+                                        <th>Cloud-Init</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <hr>
+                        <h6>Add Template</h6>
+                        <form id="add-template-form" class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label for="template-display-name" class="form-label">Display Name</label>
+                                <input type="text" class="form-control" id="template-display-name" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="template-name" class="form-label">Template Name</label>
+                                <input type="text" class="form-control" id="template-name" required>
+                            </div>
+                            <div class="col-md-1 text-center">
+                                <label for="template-cloudinit" class="form-label">Cloud-Init</label>
+                                <div><input type="checkbox" class="form-check-input" id="template-cloudinit"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="template-gist-url" class="form-label">Gist URL (raw)</label>
+                                <input type="url" class="form-control" id="template-gist-url" placeholder="https://gist.githubusercontent.com/...">
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Names -->
+            <div class="tab-pane fade" id="tab-systemnames" role="tabpanel" aria-labelledby="systemnames-tab">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">System Names</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="systemnames-table">
+                                <thead>
+                                    <tr>
+                                        <th>System Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <hr>
+                        <h6>Add System Name</h6>
+                        <form id="add-systemname-form" class="row g-3 align-items-end">
+                            <div class="col-md-6">
+                                <label for="systemname-name" class="form-label">System Name</label>
+                                <input type="text" class="form-control" id="systemname-name" required>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clusters -->
+            <div class="tab-pane fade" id="tab-clusters" role="tabpanel" aria-labelledby="clusters-tab">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Clusters</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="clusters-table">
+                                <thead>
+                                    <tr>
+                                        <th>Display Name</th>
+                                        <th>Cluster Name (vCenter)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <hr>
+                        <h6>Add Cluster</h6>
+                        <form id="add-cluster-form" class="row g-3 align-items-end">
+                            <div class="col-md-4">
+                                <label for="cluster-display-name" class="form-label">Display Name</label>
+                                <input type="text" class="form-control" id="cluster-display-name" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="cluster-name" class="form-label">Cluster Name</label>
+                                <input type="text" class="form-control" id="cluster-name" required>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Networks -->
+            <div class="tab-pane fade" id="tab-networks" role="tabpanel" aria-labelledby="networks-tab">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Networks</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="networks-table">
+                                <thead>
+                                    <tr>
+                                        <th>Display Name</th>
+                                        <th>Network Name (vCenter)</th>
+                                        <th>Cluster</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <hr>
+                        <h6>Add Network</h6>
+                        <form id="add-network-form" class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label for="network-display-name" class="form-label">Display Name</label>
+                                <input type="text" class="form-control" id="network-display-name" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="network-name" class="form-label">Network Name</label>
+                                <input type="text" class="form-control" id="network-name" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="network-cluster-select" class="form-label">Cluster</label>
+                                <select class="form-select" id="network-cluster-select" required>
+                                    <option value="" selected disabled>Select cluster...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/profile.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

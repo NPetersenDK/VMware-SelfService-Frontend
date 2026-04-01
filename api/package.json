@@ -1,0 +1,10 @@
+{
+  "name": "vmware-selfservice-api",
+  "version": "1.0.0",
+  "description": "API proxy functions for VMware Self-Service Platform",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
