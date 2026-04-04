@@ -24,9 +24,12 @@ module.exports = async function (context, req) {
 
     const queryString = `?responsible=${encodeURIComponent(responsible)}`;
 
+    const backendApiKey = process.env.BACKEND_API_KEY;
+    const backendHeaders = backendApiKey ? { 'x-functions-key': backendApiKey } : {};
+
     try {
         context.log(`ListVMs - proxying to: ${backendUrl}/api/ListVMs${queryString}`);
-        const response = await fetch(`${backendUrl}/api/ListVMs${queryString}`);
+        const response = await fetch(`${backendUrl}/api/ListVMs${queryString}`, { headers: backendHeaders });
         const data = await response.json();
 
         context.res = {

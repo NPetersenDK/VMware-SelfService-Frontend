@@ -10,7 +10,10 @@ module.exports = async function (context, req) {
 
     const fetchOptions = {
         method: req.method,
-        headers: { 'Content-Type': 'application/json' }
+        headers: {
+            'Content-Type': 'application/json',
+            ...(process.env.BACKEND_API_KEY ? { 'x-functions-key': process.env.BACKEND_API_KEY } : {})
+        }
     };
 
     if (req.method === 'POST' && req.body) {

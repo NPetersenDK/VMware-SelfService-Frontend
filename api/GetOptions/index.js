@@ -1,8 +1,10 @@
 module.exports = async function (context, req) {
     const backendUrl = process.env.BACKEND_API_URL || 'http://localhost:7071';
+    const backendApiKey = process.env.BACKEND_API_KEY;
+    const backendHeaders = backendApiKey ? { 'x-functions-key': backendApiKey } : {};
 
     try {
-        const response = await fetch(`${backendUrl}/api/GetOptions`);
+        const response = await fetch(`${backendUrl}/api/GetOptions`, { headers: backendHeaders });
         const data = await response.json();
 
         context.res = {

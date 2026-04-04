@@ -17,10 +17,16 @@ module.exports = async function (context, req) {
     // Override any client-sent responsible value with the authenticated email
     const payload = { ...(req.body || {}), responsible };
 
+    const backendApiKey = process.env.BACKEND_API_KEY;
+    const backendHeaders = {
+        'Content-Type': 'application/json',
+        ...(backendApiKey ? { 'x-functions-key': backendApiKey } : {})
+    };
+
     try {
         const response = await fetch(`${backendUrl}/api/CreateVM`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: backendHeaders,
             body: JSON.stringify(payload)
         });
         const data = await response.json();
