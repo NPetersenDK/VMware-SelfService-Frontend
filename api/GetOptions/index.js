@@ -5,7 +5,8 @@ module.exports = async function (context, req) {
 
     try {
         const response = await fetch(`${backendUrl}/api/GetOptions`, { headers: backendHeaders });
-        const data = await response.json();
+        const text = await response.text();
+        const data = text ? JSON.parse(text) : {};
 
         context.res = {
             status: response.status,

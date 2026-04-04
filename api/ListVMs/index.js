@@ -30,7 +30,8 @@ module.exports = async function (context, req) {
     try {
         context.log(`ListVMs - proxying to: ${backendUrl}/api/ListVMs${queryString}`);
         const response = await fetch(`${backendUrl}/api/ListVMs${queryString}`, { headers: backendHeaders });
-        const data = await response.json();
+        const text = await response.text();
+        const data = text ? JSON.parse(text) : {};
 
         context.res = {
             status: response.status,
